@@ -342,7 +342,7 @@ Spike    ▁████████▁            pic brutal, puis retour au ca
 | Scénario | `POST /api/pizza`, `sleep(0.5)` |
 | Thresholds | erreurs < 1 %, p95 < **300 ms** (plus strict) |
 
-**Résultat observé :** ❌ code 99, jusqu'à 75 % d'erreurs, p95 de plusieurs secondes.
+**Résultat observé :** ❌ code 99, ~37 % d'erreurs sur l'ensemble du test (bien plus pendant le pic), p95 ≈ 1,3 s, soit 4 fois le seuil.
 
 **Interprétation :**
 - La différence avec le stress test : **pas le temps de s'adapter**. Les erreurs apparaissent dès les premières secondes.
