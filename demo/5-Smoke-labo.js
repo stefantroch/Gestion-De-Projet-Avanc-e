@@ -7,10 +7,10 @@ const BASE_URL = __ENV.BASE_URL || 'http://localhost:3333';
 
 export const options = {
   vus: 1,            // 1 utilisateur virtuel
-  duration: '10s',   // pendant xx secondes
+  duration: '10s',   // pendant 10 secondes
   thresholds: {
     http_req_failed: ['rate<0.01'],   // moins de 1 % d'erreurs
-    http_req_duration: ['p(95)<1'], // 95 % des requêtes sous 500 ms
+    http_req_duration: ['p(95)<1'],   // 95 % des requêtes sous 1 ms : seuil impossible, échec voulu
   },
 };
 
