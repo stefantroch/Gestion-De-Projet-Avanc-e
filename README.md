@@ -407,20 +407,18 @@ import http from 'k6/http';
 - Dans `2-load.js`, passe `target: 20` à `target: 80`. Le test passe-t-il encore ?
 - Dans `1-smoke.js`, mets un threshold impossible, `p(95)<1`, et observe le ❌.
 - Retire `sleep(0.5)` du stress test : que deviennent le débit et la latence ?
-- Crée un `8-breakpoint.js` qui monte de 0 à 500 VUs en 2 minutes pour trouver le point de rupture exact.
+- Crée un `7-breakpoint.js` qui monte de 0 à 500 VUs en 2 minutes pour trouver le point de rupture exact.
 
 **Labos « trouve l'erreur » :** chaque script de labo échoue à cause d'un mauvais réglage. L'énoncé se trouve en commentaire en haut du fichier.
 
 | Script | Symptôme | Concept travaillé |
 |---|---|---|
 | `6-Check-labo.js` | 0 % d'erreurs, et pourtant ❌ | check ≠ erreur HTTP, threshold sur `checks` |
-| `7-Auth-labo.js` | 100 % d'erreurs avec 1 seul VU | codes HTTP, en-têtes, diagnostic avec `console.log` |
 
 <details>
 <summary>Solutions (à ouvrir après avoir cherché !)</summary>
 
 - **6-Check-labo.js** : le threshold `checks` est en ✗. Le check attend `201` (*Created*, la réponse à une création), alors qu'une simple visite de la page d'accueil renvoie `200` (*OK*). Le serveur fonctionne : c'est **le test** qui a tort. Il faut corriger le check en `r.status === 200`. À retenir : un check raté ne compte pas dans `http_req_failed`, il ne fait échouer le test que si un threshold porte sur `checks`.
-- **7-Auth-labo.js** : le statut reçu est `401` (*Unauthorized*). La requête n'est pas authentifiée : l'en-tête `Authorization: 'token abcdef0123456789'` présent dans `4-spike.js` manque dans `params.headers`. Avec 1 seul VU, 100 % d'erreurs dès le départ, ce n'est jamais un problème de charge, mais de configuration.
 
 </details>
 
